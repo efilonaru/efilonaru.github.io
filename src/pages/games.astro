@@ -1,0 +1,79 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// image: path under public/, e.g. "/games/ciki.png". Optional until screenshots exist.
+// year: release year. Optional until filled in.
+const games: {
+  title: string;
+  year?: number;
+  description: string;
+  role: string;
+  stack: string[];
+  image?: string;
+  links: { text: string; href: string }[];
+}[] = [
+  {
+    title: "Ciki",
+    description:
+      "Bite-sized iOS puzzle game starring a shapeshifting pixel octopus, with four mini-games, no ads or tracking, and VoiceOver support.",
+    role: "Solo",
+    stack: ["Swift", "SwiftUI", "SpriteKit"],
+    links: [{ text: "App Store", href: "https://apps.apple.com/id/app/ciki/id6834781595" }],
+  },
+  {
+    title: "Nimbus Harvest",
+    description:
+      "Pixel-art idle farming game where your local weather drives crop growth. I drew the pixel art and assets, then moved to code for polish.",
+    role: "Artist & programmer, team project",
+    stack: ["Swift", "SwiftUI", "SpriteKit", "WeatherKit", "WidgetKit"],
+    links: [
+      { text: "App Store", href: "https://apps.apple.com/id/app/nimbus-harvest/id6770053044" },
+    ],
+  },
+  {
+    title: "Kumpul",
+    description: "Collection of fun minigames to play with friends in person.",
+    role: "Solo",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
+    links: [{ text: "Play", href: "https://kumpul.efilonaru.com" }],
+  },
+];
+---
+
+<Layout title="Games" description="Games made by Naufal Yasir.">
+  <a href="/" class="link text-sm">← Home</a>
+  <h1 class="mt-6 text-2xl font-bold text-neutral-200">Games</h1>
+  <ul class="mt-8 space-y-12">
+    {
+      games.map(({ title, year, description, role, stack, image, links }) => (
+        <li>
+          {image && (
+            <img
+              src={image}
+              alt={`${title} screenshot`}
+              loading="lazy"
+              class="mb-4 w-full border border-neutral-800"
+            />
+          )}
+          <h2 class="font-bold text-neutral-200">
+            {title}
+            {year && <span class="font-normal text-neutral-500"> — {year}</span>}
+          </h2>
+          <p class="mt-1">{description}</p>
+          <p class="mt-1 text-sm text-neutral-500">
+            {[role, ...stack].join(" · ")}
+          </p>
+          <ul class="mt-2 flex flex-wrap gap-4 text-sm">
+            {links.map((link) => (
+              <li>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" class="link">
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</Layout>

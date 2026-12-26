@@ -4,6 +4,7 @@ const {
     { href: "mailto:nymuafa@gmail.com", text: "Email" },
     { href: "https://github.com/efilonaru", text: "Github" },
     { href: "https://linkedin.com/in/naufalym", text: "LinkedIn" },
+    // { href: "/games", text: "Games" },
   ],
 } = Astro.props;
 ---
@@ -16,7 +17,9 @@ const {
           <a
             href={link.href}
             target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            rel={
+              link.href.startsWith("http") ? "noopener noreferrer" : undefined
+            }
             class="link"
           >
             {link.text}
